@@ -44,13 +44,13 @@ export function ProjectsSection() {
     >
       <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="mb-2 block font-mono-tabular text-xs uppercase tracking-[0.08em] text-[var(--accent-primary)]">
+          <span className="mb-2 block font-mono-tabular text-[13px] uppercase tracking-[0.08em] text-[var(--accent-primary)]">
             {t.projEyebrow}
           </span>
-          <h2 className="text-[32px] font-bold leading-tight sm:text-[34px]">
+          <h2 className="text-[34px] font-bold leading-tight sm:text-[36px]">
             {t.projTitle}
           </h2>
-          <p className="mt-2 max-w-[58ch] text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-[58ch] text-[17px] text-[var(--text-secondary)]">
             {t.projSubtitle}
           </p>
         </div>
@@ -65,7 +65,7 @@ export function ProjectsSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleFilterChange(btn.id)}
-                className={`cursor-pointer rounded-full border px-4 py-2 font-mono-tabular text-xs transition-all active:scale-95 ${
+                className={`cursor-pointer rounded-full border px-4 py-2 font-mono-tabular text-[13px] transition-all active:scale-95 ${
                   active
                     ? "border-[var(--accent-solid)] bg-[var(--accent-solid)] text-white shadow-[0_4px_14px_var(--accent-glow)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
@@ -96,20 +96,20 @@ export function ProjectsSection() {
                 />
               </div>
 
-              <span className="mb-2 inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono-tabular text-[11px] text-[var(--accent-primary)]">
+              <span className="mb-2 inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono-tabular text-xs text-[var(--accent-primary)]">
                 {project.featuredLabel[locale]}
               </span>
-              <h3 className="mb-2 text-xl font-semibold">
+              <h3 className="mb-2 text-[21px] font-semibold">
                 {project.title[locale]}
               </h3>
-              <p className="text-sm text-[var(--text-secondary)]">
+              <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
                 {project.summary[locale]}
               </p>
               <div className="mt-3.5 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-tabular text-xs text-[var(--text-secondary)]"
+                    className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-tabular text-[13px] text-[var(--text-secondary)]"
                   >
                     {tag}
                   </span>
@@ -124,7 +124,7 @@ export function ProjectsSection() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${t.projLive}: ${project.title[locale]}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] transition-colors hover:text-[var(--accent-hover)]"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--accent-primary)] transition-colors hover:text-[var(--accent-hover)]"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span>{t.projLive}</span>
@@ -136,7 +136,7 @@ export function ProjectsSection() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${t.projRepo}: ${project.title[locale]}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 >
                   <FolderGit2 className="h-4 w-4" aria-hidden="true" />
                   <span>{t.projRepo}</span>

@@ -12,21 +12,21 @@ export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const iconBtnClass =
-    "inline-flex items-center justify-center gap-1.5 min-h-[40px] min-w-[40px] px-2.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] font-mono-tabular text-xs cursor-pointer transition-all duration-200 hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:-translate-y-px active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]";
+    "inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-3 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] font-mono-tabular text-[13px] cursor-pointer transition-all duration-200 hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:-translate-y-px active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]";
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-canvas)_82%,transparent)] backdrop-blur-md transition-colors duration-300">
-      <div className="mx-auto flex h-[70px] max-w-[1200px] items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex h-[82px] max-w-[1200px] items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 text-base font-bold text-[var(--text-primary)]"
+          className="group inline-flex items-center gap-3 text-lg font-bold text-[var(--text-primary)]"
         >
           <BrandMark />
           <span>{PROFILE.shortName}</span>
         </Link>
 
         <nav
-          className="hidden items-center gap-6 text-sm font-medium text-[var(--text-secondary)] lg:flex"
+          className="hidden items-center gap-7 text-[15px] font-medium text-[var(--text-secondary)] lg:flex"
           aria-label="Navegación principal"
         >
           <a href="#skills" className="py-1.5 transition-colors hover:text-[var(--text-primary)]">

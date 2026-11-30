@@ -128,20 +128,20 @@ export function ContactSection() {
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
-          <span className="mb-2 block font-mono-tabular text-xs uppercase tracking-[0.08em] text-[var(--accent-primary)]">
+          <span className="mb-2 block font-mono-tabular text-[13px] uppercase tracking-[0.08em] text-[var(--accent-primary)]">
             {t.contactEyebrow}
           </span>
-          <h2 className="text-[32px] font-bold leading-tight sm:text-[34px]">
+          <h2 className="text-[34px] font-bold leading-tight sm:text-[36px]">
             {t.contactTitle}
           </h2>
-          <p className="mt-2 max-w-[54ch] text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-[54ch] text-[17px] text-[var(--text-secondary)]">
             {t.contactSubtitle}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={copyEmail}
-              className="cursor-pointer rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+              className="cursor-pointer rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-[13px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
             >
               {PROFILE.email}
             </button>
@@ -149,7 +149,7 @@ export function ContactSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+              className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-[13px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
             >
               GitHub: {PROFILE.githubUser}
             </a>
@@ -157,7 +157,7 @@ export function ContactSection() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+              className="rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono-tabular text-[13px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
             >
               LinkedIn: {PROFILE.linkedinLabel}
             </a>

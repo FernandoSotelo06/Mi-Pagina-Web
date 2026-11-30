@@ -26,10 +26,10 @@ export function CertificationsSection() {
       className="mx-auto max-w-[1200px] border-t border-[var(--border-subtle)] px-6 py-[84px]"
     >
       <div className="mb-9">
-        <span className="mb-2 block font-mono-tabular text-xs uppercase tracking-[0.08em] text-[var(--accent-primary)]">
+        <span className="mb-2 block font-mono-tabular text-[13px] uppercase tracking-[0.08em] text-[var(--accent-primary)]">
           {t.certEyebrow}
         </span>
-        <h2 className="text-[32px] font-bold leading-tight sm:text-[34px]">
+        <h2 className="text-[34px] font-bold leading-tight sm:text-[36px]">
           {t.certTitle}
         </h2>
       </div>
@@ -40,8 +40,8 @@ export function CertificationsSection() {
             <div className="mb-4 inline-flex h-[42px] w-[42px] items-center justify-center rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent-primary)]">
               <CertIcon icon={cert.icon} />
             </div>
-            <h3 className="text-lg font-semibold">{cert.title[locale]}</h3>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            <h3 className="text-[19px] font-semibold">{cert.title[locale]}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {cert.description[locale]}
             </p>
           </SpotlightCard>

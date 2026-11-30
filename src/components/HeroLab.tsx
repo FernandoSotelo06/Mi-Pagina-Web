@@ -37,7 +37,7 @@ export function HeroLab() {
   };
 
   return (
-    <section className="mx-auto flex min-h-[calc(100svh-70px)] max-w-[1200px] flex-col justify-between px-6 py-8 lg:py-12">
+    <section className="mx-auto flex min-h-[calc(100svh-82px)] max-w-[1200px] flex-col justify-between px-6 py-8 lg:py-12">
       {/* SVG Gooey Filter for Crimson Lava Wax Physics */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
@@ -57,7 +57,7 @@ export function HeroLab() {
       <div className="hero-depth-stage my-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.18fr_0.92fr] lg:gap-12">
         <div>
           <div
-            className="hero-enter mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-tabular text-xs text-[var(--text-secondary)]"
+            className="hero-enter mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-1.5 font-mono-tabular text-[13px] text-[var(--text-secondary)]"
             style={{ "--enter-order": 0 } as React.CSSProperties}
           >
             <span
@@ -68,7 +68,7 @@ export function HeroLab() {
           </div>
 
           <h1
-            className="hero-enter mb-5 text-4xl font-bold leading-[1.06] sm:text-[54px]"
+            className="hero-enter mb-5 text-4xl font-bold leading-[1.08] sm:text-[56px]"
             style={{ "--enter-order": 1 } as React.CSSProperties}
           >
             <span>{t.heroTitlePrefix}</span>
@@ -78,7 +78,7 @@ export function HeroLab() {
           </h1>
 
           <p
-            className="hero-enter mb-7 max-w-[56ch] text-[17px] text-[var(--text-secondary)]"
+            className="hero-enter mb-7 max-w-[56ch] text-lg leading-relaxed text-[var(--text-secondary)] sm:text-[19px]"
             style={{ "--enter-order": 2 } as React.CSSProperties}
           >
             {t.heroBio}
@@ -194,7 +194,7 @@ export function HeroLab() {
                 />
               </div>
 
-              <span className="mt-2 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
+              <span className="mt-2 font-mono-tabular text-xs text-[var(--text-secondary)]">
                 {t.lavaHint}
               </span>
             </div>
@@ -202,26 +202,26 @@ export function HeroLab() {
 
           <div className="mt-3 grid grid-cols-3 gap-2.5">
             <div className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-center transition-colors hover:border-[var(--accent-primary)]">
-              <span className="block font-mono-tabular text-[13px] font-bold text-[var(--text-primary)]">
+              <span className="block font-mono-tabular text-sm font-bold text-[var(--text-primary)]">
                 2022 — 2026
               </span>
-              <span className="block text-[11px] text-[var(--text-muted)]">
+              <span className="block text-xs text-[var(--text-muted)]">
                 {t.snapEdu}
               </span>
             </div>
             <div className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-center transition-colors hover:border-[var(--accent-primary)]">
-              <span className="block font-mono-tabular text-[13px] font-bold text-[var(--text-primary)]">
+              <span className="block font-mono-tabular text-sm font-bold text-[var(--text-primary)]">
                 C1
               </span>
-              <span className="block text-[11px] text-[var(--text-muted)]">
+              <span className="block text-xs text-[var(--text-muted)]">
                 {t.snapLang}
               </span>
             </div>
             <div className="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-center transition-colors hover:border-[var(--accent-primary)]">
-              <span className="block font-mono-tabular text-[13px] font-bold text-[var(--text-primary)]">
+              <span className="block font-mono-tabular text-sm font-bold text-[var(--text-primary)]">
                 IBM
               </span>
-              <span className="block text-[11px] text-[var(--text-muted)]">
+              <span className="block text-xs text-[var(--text-muted)]">
                 {t.snapCert}
               </span>
             </div>
@@ -233,7 +233,7 @@ export function HeroLab() {
       <div className="hero-scroll-cue mt-6 flex justify-center">
         <a
           href="#skills"
-          className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono-tabular text-xs text-[var(--text-secondary)] transition-all hover:translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+          className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono-tabular text-[13px] text-[var(--text-secondary)] transition-all hover:translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
         >
           <span
             aria-hidden="true"

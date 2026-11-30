@@ -24,21 +24,21 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 pb-10 md:grid-cols-[1.4fr_0.8fr_1fr]">
           {/* Brand & Summary */}
           <div>
-            <div className="mb-3 flex items-center gap-3 text-base font-bold text-[var(--text-primary)]">
+            <div className="mb-3 flex items-center gap-3 text-lg font-bold text-[var(--text-primary)]">
               <BrandMark />
               <span>{PROFILE.fullName}</span>
             </div>
-            <p className="max-w-[44ch] text-sm text-[var(--text-secondary)]">
+            <p className="max-w-[44ch] text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {t.footerSummary}
             </p>
           </div>
 
           {/* Quick Navigation */}
           <div>
-            <h3 className="mb-3 font-mono-tabular text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            <h3 className="mb-3 font-mono-tabular text-[13px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
               {t.footerNavTitle}
             </h3>
-            <ul className="flex flex-col gap-2 text-sm">
+            <ul className="flex flex-col gap-2.5 text-[15px]">
               <li>
                 <a href="#skills" className="transition-colors hover:text-[var(--accent-primary)]">
                   {t.navSkills}
@@ -69,10 +69,10 @@ export function Footer() {
 
           {/* Real Links & Projects */}
           <div>
-            <h3 className="mb-3 font-mono-tabular text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            <h3 className="mb-3 font-mono-tabular text-[13px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
               {t.footerLinksTitle}
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm">
+            <ul className="flex flex-col gap-2.5 text-[15px]">
               <li>
                 <a
                   href={PROFILE.linkedinUrl}
@@ -137,7 +137,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 font-mono-tabular text-xs text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 font-mono-tabular text-[13px] text-[var(--text-muted)]">
           <span suppressHydrationWarning>
             &copy; {currentYear} {PROFILE.fullName}. {t.footerRights}
           </span>

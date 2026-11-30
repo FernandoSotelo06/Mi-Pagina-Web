@@ -1,7 +1,7 @@
 export function BrandMark() {
   return (
     <svg
-      className="h-[34px] w-[34px] shrink-0 transition-transform duration-300 group-hover:-rotate-4 group-hover:scale-105"
+      className="h-[38px] w-[38px] shrink-0 transition-transform duration-300 group-hover:-rotate-4 group-hover:scale-105"
       viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
