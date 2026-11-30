@@ -25,11 +25,3 @@ pnpm lint
 pnpm build
 ```
 
-Al ejecutar `pnpm build`, Next.js genera la carpeta lista para producción **`out/`** (incluyendo `index.html`, `404.html`, `.htaccess`, `sitemap.xml`, `robots.txt`, `favicon.ico`, `projects/` y `_next/`).
-
-### Subir a Hostinger (`fsot.me`)
-
-1. Ingresa al **hPanel de Hostinger** -> **Administrador de archivos** (`public_html` de `fsot.me`).
-2. Borra el archivo `default.php` de bienvenida si existe.
-3. Sube **todo el contenido dentro de `out/`** (asegurándote de incluir el archivo oculto `.htaccess`) directamente dentro de `public_html/`.
-4. Verifica que **SSL/HTTPS** esté activo para `fsot.me` en el panel de Hostinger.
