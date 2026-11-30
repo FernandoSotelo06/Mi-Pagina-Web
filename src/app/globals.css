@@ -34,6 +34,18 @@
   --status-success-light: #059669;
   --status-success-dark: #10B981;
 
+  /* Lava Lamp Light & Dark tokens */
+  --lava-stage-light: #F4F4F5;
+  --lava-stage-dark: #09090C;
+  --lava-liquid-light: #FFF1F2;
+  --lava-liquid-dark: #0E0B10;
+  --lava-glass-border-light: rgba(9, 9, 11, 0.14);
+  --lava-glass-border-dark: rgba(255, 255, 255, 0.15);
+  --lava-metal-light: linear-gradient(90deg, #D4D4D8, #F4F4F5, #D4D4D8);
+  --lava-metal-dark: linear-gradient(90deg, #18181B, #3F3F46, #18181B);
+  --lava-streak-light: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.65));
+  --lava-streak-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.15));
+
   /* Semantic tokens with light fallback */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
@@ -47,6 +59,11 @@
   --accent-glow: var(--accent-glow-light);
   --grid-dot: var(--grid-dot-light);
   --status-success: var(--status-success-light);
+  --lava-stage-bg: var(--lava-stage-light);
+  --lava-liquid-bg: var(--lava-liquid-light);
+  --lava-glass-border: var(--lava-glass-border-light);
+  --lava-metal-bg: var(--lava-metal-light);
+  --lava-streak-bg: var(--lava-streak-light);
 
   --radius-card: 16px;
   --radius-control: 10px;
@@ -56,10 +73,14 @@
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
+  --lava-metal-bg: var(--lava-metal-dark);
+  --lava-streak-bg: var(--lava-streak-dark);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
+  --lava-metal-bg: var(--lava-metal-light);
+  --lava-streak-bg: var(--lava-streak-light);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,6 +97,13 @@
     --accent-glow: var(--accent-glow-dark);
     --grid-dot: var(--grid-dot-dark);
     --status-success: var(--status-success-dark);
+    --lava-stage-bg: var(--lava-stage-dark);
+    --lava-liquid-bg: var(--lava-liquid-dark);
+    --lava-glass-border: var(--lava-glass-border-dark);
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --lava-metal-bg: var(--lava-metal-dark);
+    --lava-streak-bg: var(--lava-streak-dark);
   }
 }
 
@@ -93,6 +121,9 @@
     --accent-glow: light-dark(var(--accent-glow-light), var(--accent-glow-dark));
     --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
     --status-success: light-dark(var(--status-success-light), var(--status-success-dark));
+    --lava-stage-bg: light-dark(var(--lava-stage-light), var(--lava-stage-dark));
+    --lava-liquid-bg: light-dark(var(--lava-liquid-light), var(--lava-liquid-dark));
+    --lava-glass-border: light-dark(var(--lava-glass-border-light), var(--lava-glass-border-dark));
   }
 }
 

@@ -134,22 +134,25 @@ export function HeroLab() {
               onClick={handleLampPulse}
               role="img"
               aria-label="Lámpara de lava interactiva roja"
-              className="relative flex h-[286px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-card)-4px)] border border-[var(--border-subtle)] bg-[#09090C] px-4 py-4"
+              className="relative flex h-[286px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-card)-4px)] border border-[var(--border-subtle)] bg-[var(--lava-stage-bg)] px-4 py-4 transition-colors duration-300"
               style={{
                 backgroundImage:
-                  "radial-gradient(ellipse 80% 50% at 50% 95%, rgba(239, 68, 68, 0.28), transparent 72%)",
+                  "radial-gradient(ellipse 80% 50% at 50% 95%, var(--accent-glow), transparent 72%)",
               }}
             >
-              <div className="z-10 h-3.5 w-24 rounded-t-full border border-b-0 border-white/15 bg-gradient-to-r from-zinc-800 via-zinc-600 to-zinc-800 shadow-sm" />
+              <div
+                className="z-10 h-3.5 w-24 rounded-t-full border border-b-0 border-[var(--lava-glass-border)] shadow-sm"
+                style={{ background: "var(--lava-metal-bg)" }}
+              />
 
               <div
-                className="relative h-[206px] w-[176px] overflow-hidden border border-white/15 bg-[#0E0B10] shadow-[inset_0_0_28px_rgba(239,68,68,0.18)]"
+                className="relative h-[206px] w-[176px] overflow-hidden border border-[var(--lava-glass-border)] bg-[var(--lava-liquid-bg)] shadow-[inset_0_0_28px_var(--accent-glow)] transition-colors duration-300"
                 style={{
                   borderRadius: "48% 48% 36% 36% / 22% 22% 18% 18%",
                 }}
               >
                 <div
-                  className={`lava-heater-glow pointer-events-none absolute right-2 -bottom-4 left-2 h-16 rounded-full bg-[radial-gradient(circle,#EF4444_0%,rgba(220,38,38,0.4)_45%,transparent_75%)] blur-md transition-transform duration-500 ${
+                  className={`lava-heater-glow pointer-events-none absolute right-2 -bottom-4 left-2 h-16 rounded-full bg-[radial-gradient(circle,var(--accent-primary)_0%,var(--accent-glow)_45%,transparent_75%)] blur-md transition-transform duration-500 ${
                     pulseBoost ? "scale-125 opacity-100" : ""
                   }`}
                 />
@@ -173,12 +176,16 @@ export function HeroLab() {
                 </div>
 
                 <div
-                  className="pointer-events-none absolute top-4 bottom-4 left-3.5 w-3 rounded-full bg-gradient-to-b from-white/25 via-white/5 to-white/15 blur-[1px]"
+                  className="pointer-events-none absolute top-4 bottom-4 left-3.5 w-3 rounded-full blur-[1px]"
+                  style={{ background: "var(--lava-streak-bg)" }}
                   aria-hidden="true"
                 />
               </div>
 
-              <div className="z-10 flex h-8 w-28 flex-col items-center justify-center rounded-b-2xl border border-t-0 border-white/15 bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 shadow-lg">
+              <div
+                className="z-10 flex h-8 w-28 flex-col items-center justify-center rounded-b-2xl border border-t-0 border-[var(--lava-glass-border)] shadow-lg"
+                style={{ background: "var(--lava-metal-bg)" }}
+              >
                 <div
                   className={`h-1 w-14 rounded-full bg-[var(--accent-primary)] transition-all duration-500 ${
                     pulseBoost
@@ -188,7 +195,7 @@ export function HeroLab() {
                 />
               </div>
 
-              <span className="mt-2 font-mono-tabular text-[11px] text-zinc-300">
+              <span className="mt-2 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
                 {t.lavaHint}
               </span>
             </div>
