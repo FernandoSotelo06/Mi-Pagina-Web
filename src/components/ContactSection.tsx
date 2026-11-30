@@ -1,34 +1,125 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import {
-  submitContactAction,
-  type ContactActionState,
-} from "@/app/actions/contact";
+import React, { useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 import { useApp } from "./AppProvider";
 import { Reveal } from "./Reveal";
 
-const INITIAL_STATE: ContactActionState = {
-  status: "idle",
-  message: { es: "", en: "" },
-};
+interface FormStatus {
+  type: "idle" | "success" | "error";
+  text: string;
+}
 
 export function ContactSection() {
   const { locale, t, copyEmail } = useApp();
-  const [state, formAction, isPending] = useActionState(
-    submitContactAction,
-    INITIAL_STATE
-  );
   const formRef = useRef<HTMLFormElement>(null);
+  const [isPending, setIsPending] = useState(false);
+  const [status, setStatus] = useState<FormStatus>({ type: "idle", text: "" });
 
-  useEffect(() => {
-    if (state.status === "success") {
-      formRef.current?.reset();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const honeypot = String(data.get("company") ?? "").trim();
+    if (honeypot.length > 0) {
+      form.reset();
+      return;
     }
-  }, [state.status]);
 
-  const statusText = state.message[locale];
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    if (name.length < 2) {
+      setStatus({
+        type: "error",
+        text:
+          locale === "es"
+            ? "Por favor ingresa tu nombre completo."
+            : "Please enter your full name.",
+      });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus({
+        type: "error",
+        text:
+          locale === "es"
+            ? "Por favor ingresa un correo electrónico válido."
+            : "Please enter a valid email address.",
+      });
+      return;
+    }
+
+    if (message.length < 8) {
+      setStatus({
+        type: "error",
+        text:
+          locale === "es"
+            ? "El mensaje debe tener al menos 8 caracteres."
+            : "Message must be at least 8 characters long.",
+      });
+      return;
+    }
+
+    const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (web3Key) {
+      setIsPending(true);
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `Nuevo mensaje en fsot.me de ${name}`,
+            from_name: name,
+            email,
+            message,
+          }),
+        });
+        const json = (await res.json()) as { success?: boolean };
+        if (json.success) {
+          form.reset();
+          setStatus({
+            type: "success",
+            text:
+              locale === "es"
+                ? "Mensaje enviado correctamente. Te responderé pronto."
+                : "Message sent successfully. I will get back to you soon.",
+          });
+        } else {
+          throw new Error("submit-failed");
+        }
+      } catch {
+        setStatus({
+          type: "error",
+          text:
+            locale === "es"
+              ? `No se pudo enviar automáticamente. Escríbeme a ${PROFILE.email}.`
+              : `Could not send automatically. Please email ${PROFILE.email}.`,
+        });
+      } finally {
+        setIsPending(false);
+      }
+      return;
+    }
+
+    const subject = encodeURIComponent(`Contacto desde fsot.me — ${name}`);
+    const body = encodeURIComponent(
+      `Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${message}`
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    form.reset();
+    setStatus({
+      type: "success",
+      text:
+        locale === "es"
+          ? "Abriendo tu cliente de correo para enviar el mensaje..."
+          : "Opening your email client to send the message...",
+    });
+  };
 
   return (
     <Reveal
@@ -75,7 +166,7 @@ export function ContactSection() {
 
         <form
           ref={formRef}
-          action={formAction}
+          onSubmit={handleSubmit}
           aria-labelledby="contact-form-heading"
           className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
         >
@@ -162,12 +253,12 @@ export function ContactSection() {
             role="status"
             aria-live="polite"
             className={`min-h-[20px] text-[13px] ${
-              state.status === "error"
+              status.type === "error"
                 ? "text-[var(--accent-primary)]"
                 : "text-[var(--status-success)]"
             }`}
           >
-            {statusText}
+            {status.text}
           </div>
         </form>
       </div>

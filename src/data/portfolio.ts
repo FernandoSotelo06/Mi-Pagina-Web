@@ -45,6 +45,7 @@ export interface CertificationItem {
 export const PROFILE = {
   fullName: "Fernando Adrián Sotelo Afa",
   shortName: "Fernando Sotelo",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://fsot.me",
   email: "fsot4071@gmail.com",
   cvUrl: "/SOTELO_FERNANDO_CV.pdf",
   linkedinLabel: "Fernando Adrian Sotelo Afa",

@@ -41,9 +41,13 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(PROFILE.siteUrl),
   title: `${PROFILE.shortName} — Software Engineer & UI/UX Designer`,
   description:
     "Portafolio profesional de Fernando Adrián Sotelo Afa. Ingeniería de Software (UTP), Diseño UI/UX, desarrollo web fullstack, Power BI y agentes de IA.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Fernando Sotelo",
     "Software Engineer",
@@ -57,6 +61,8 @@ export const metadata: Metadata = {
     title: `${PROFILE.shortName} — Software Engineer & UI/UX Designer`,
     description:
       "Ingeniería de Software, Sistemas de Diseño UI/UX, desarrollo web fullstack y Power BI.",
+    url: PROFILE.siteUrl,
+    siteName: PROFILE.shortName,
     type: "website",
   },
 };
@@ -70,6 +76,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: PROFILE.fullName,
+    url: PROFILE.siteUrl,
     jobTitle: "Software Engineer & UI/UX Designer",
     email: `mailto:${PROFILE.email}`,
     sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],

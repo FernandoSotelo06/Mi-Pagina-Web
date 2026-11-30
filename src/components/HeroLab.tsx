@@ -125,7 +125,6 @@ export function HeroLab() {
                 <Flame className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                 {t.lavaTitle}
               </span>
-              <span>37.8°C</span>
             </div>
 
             <div
