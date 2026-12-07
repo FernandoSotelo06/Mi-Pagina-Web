@@ -374,52 +374,54 @@ h1, h2, h3, h4 {
   transform: translateY(-3px);
 }
 
-/* Buttons */
-.btn-base {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: var(--radius-control);
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition:
-    background-color 280ms var(--ease-smooth),
-    border-color 280ms var(--ease-smooth),
-    color 260ms var(--ease-smooth),
-    transform 260ms var(--ease-spring),
-    box-shadow 320ms var(--ease-smooth);
-}
+/* Buttons inside @layer components so Tailwind utilities like `hidden` / `lg:inline-flex` override cleanly */
+@layer components {
+  .btn-base {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 280ms var(--ease-smooth),
+      border-color 280ms var(--ease-smooth),
+      color 260ms var(--ease-smooth),
+      transform 260ms var(--ease-spring),
+      box-shadow 320ms var(--ease-smooth);
+  }
 
-.btn-base:active { transform: scale(0.97); }
+  .btn-base:active { transform: scale(0.97); }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent-solid), var(--accent-solid-hover));
-  color: #FFFFFF;
-  box-shadow: 0 6px 20px -2px var(--accent-glow);
-}
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-solid), var(--accent-solid-hover));
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px -2px var(--accent-glow);
+  }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px var(--accent-glow);
-}
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -4px var(--accent-glow);
+  }
 
-.btn-secondary {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
-}
+  .btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
 
-.btn-secondary:hover {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent-primary);
-  transform: translateY(-2px);
+  .btn-secondary:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+  }
 }
 
 /* Mobile Drawer Smooth Grid Animation */
