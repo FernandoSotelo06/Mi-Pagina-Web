@@ -79,22 +79,40 @@ export function ProjectsSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {visibleProjects.map((project, idx) => (
-          <SpotlightCard
-            key={project.id}
-            style={{ viewTransitionName: `proj-${idx + 1}` }}
-            className="group flex flex-col justify-between"
-          >
-            <div>
-              <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)-4px)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-                <Image
-                  src={project.imageSrc}
-                  alt={project.imageAlt[locale]}
-                  fill
-                  sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 368px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
+        {visibleProjects.map((project, idx) => {
+          const primaryUrl = project.liveUrl ?? project.repoUrl;
+          const imageFrame = (
+            <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)-4px)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--accent-primary)]">
+              <Image
+                src={project.imageSrc}
+                alt={project.imageAlt[locale]}
+                fill
+                sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 368px"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          );
+
+          return (
+            <SpotlightCard
+              key={project.id}
+              style={{ viewTransitionName: `proj-${idx + 1}` }}
+              className="group flex flex-col justify-between"
+            >
+              <div>
+                {primaryUrl ? (
+                  <a
+                    href={primaryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${locale === "es" ? "Abrir proyecto" : "Open project"}: ${project.title[locale]}`}
+                    className="block rounded-[calc(var(--radius-card)-4px)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+                  >
+                    {imageFrame}
+                  </a>
+                ) : (
+                  imageFrame
+                )}
 
               <span className="mb-2 inline-block rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono-tabular text-xs text-[var(--accent-primary)]">
                 {project.featuredLabel[locale]}
@@ -143,8 +161,9 @@ export function ProjectsSection() {
                 </a>
               )}
             </div>
-          </SpotlightCard>
-        ))}
+            </SpotlightCard>
+          );
+        })}
       </div>
 
       <div className="mt-8 flex justify-end">
