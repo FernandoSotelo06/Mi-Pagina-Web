@@ -16,12 +16,3 @@ Portafolio web profesional desarrollado con **Next.js 16 (App Router, Static Exp
 pnpm install
 pnpm dev
 ```
-
-## Generar compilación estática para Hostinger
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm build
-```
-
